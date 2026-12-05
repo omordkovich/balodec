@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
+import { getStructuredData } from "@/application/structured-data";
 import { getProviderInfo } from "@/application/site";
 import { ContentPage } from "@/ui/layout/ContentPage";
+import { JsonLd } from "@/ui/seo/JsonLd";
+import { pageMetadata } from "../../_seo/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Impressum",
-  description: "Anbieterkennzeichnung nach § 5 DDG.",
-};
+export const metadata: Metadata = pageMetadata("impressum");
 
 export default function ImpressumPage() {
   const p = getProviderInfo();
 
   return (
     <ContentPage title="Impressum">
+      <JsonLd data={getStructuredData("impressum")} />
       <section>
         <h2>Angaben gemäß § 5 DDG</h2>
         <address className="not-italic">

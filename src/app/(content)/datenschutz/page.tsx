@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
+import { getStructuredData } from "@/application/structured-data";
 import { getProviderInfo } from "@/application/site";
 import { ContentPage } from "@/ui/layout/ContentPage";
+import { JsonLd } from "@/ui/seo/JsonLd";
+import { pageMetadata } from "../../_seo/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Datenschutz",
-  description: "Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.",
-};
+export const metadata: Metadata = pageMetadata("datenschutz");
 
 export default function DatenschutzPage() {
   const p = getProviderInfo();
 
   return (
     <ContentPage title={"Datenschutz­erklärung"}>
+      <JsonLd data={getStructuredData("datenschutz")} />
       <p>Stand: Dezember 2026</p>
 
       <section>

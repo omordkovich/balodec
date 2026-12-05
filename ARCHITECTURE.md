@@ -40,3 +40,16 @@ Die Regeln werden per ESLint (`no-restricted-imports` in `eslint.config.mjs`) er
 - Slogan, Beschreibung, Footer-Links, „Über uns“-Text: `src/infrastructure/content/site-content.ts`
 - Impressumsdaten: `src/infrastructure/content/provider-info.ts`
 - Logo: Original-SVGs in `design/`. `src/ui/brand/brand-paths.ts` und `src/app/icon.svg` werden daraus erzeugt.
+
+## SEO und KI-Sichtbarkeit
+
+- Seitenregister (Titel, Beschreibung, Pfad, Sitemap-Priorität): `PAGES` in `src/infrastructure/content/site-content.ts`.
+  Daraus entstehen Metadaten (`src/app/_seo/page-metadata.ts`), `sitemap.xml` und `llms.txt`.
+- Strukturierte Daten (schema.org JSON-LD: Organization, Person, WebSite, WebApplication, Breadcrumbs):
+  `src/application/structured-data.ts`, gerendert über `src/ui/seo/JsonLd.tsx`.
+- `robots.txt` erlaubt Suchmaschinen und KI-Crawlern ausdrücklich den Zugriff (`src/app/robots.ts`).
+- `/llms.txt` fasst die Website für KI-Assistenten zusammen (`src/app/llms.txt/route.ts`).
+- Generierte Bilder: `/opengraph-image` (Linkvorschau), `/apple-icon`, `/logo.png` (Logo für JSON-LD).
+
+Neue Seite anlegen: Eintrag in `PAGES` ergänzen, in der Seite `pageMetadata("<key>")` und
+`<JsonLd data={getStructuredData("<key>")} />` verwenden.
