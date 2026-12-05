@@ -41,12 +41,6 @@ const ABOUT_CONTENT: AboutContent = {
     "Balodec ist ein kleines Einzelunternehmen aus Köln. Wir bauen digitale Produkte, die Menschen zusammenbringen und den Alltag ein Stück leichter machen.",
   sections: [
     {
-      heading: "Wofür wir stehen",
-      paragraphs: [
-        "Die Taube im O steht für das, was uns wichtig ist: Verbindung, Vertrauen und Ideen, die frei fliegen dürfen. Wir mögen klare Lösungen ohne unnötigen Ballast.",
-      ],
-    },
-    {
       heading: "Was wir machen",
       paragraphs: [
         "Wir konzipieren, gestalten und entwickeln Webanwendungen – von der ersten Idee bis zum laufenden Betrieb. Dabei achten wir auf Datenschutz, Barrierefreiheit und eine Bedienung, die sich selbst erklärt.",

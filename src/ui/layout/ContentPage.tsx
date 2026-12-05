@@ -11,7 +11,7 @@ type ContentPageProps = {
 export function ContentPage({ title, children }: ContentPageProps) {
   return (
     <>
-      <header className="mx-auto w-full max-w-3xl px-6 pt-10 sm:pt-16">
+      <header className="mx-auto flex w-full max-w-3xl justify-center px-6 pt-10 sm:pt-16">
         <Link
           href="/"
           aria-label="BALODEC – zur Startseite"
