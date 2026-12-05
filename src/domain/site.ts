@@ -24,7 +24,20 @@ export type AboutContent = {
   sections: AboutSection[];
 };
 
+export type Project = {
+  name: string;
+  /** Pfad zum Logo unter public/. */
+  logoSrc: string;
+  /** Seitenverhältnis des Logos (Breite / Höhe). */
+  logoAspectRatio: number;
+  tagline: string;
+  description: string;
+  url: string;
+  linkLabel: string;
+};
+
 export interface SiteContentSource {
   getSiteProfile(): SiteProfile;
   getAboutContent(): AboutContent;
+  getProjects(): Project[];
 }

@@ -35,6 +35,8 @@
   .prose-balodec {
     color: color-mix(in oklab, var(--color-ink) 85%, transparent);
     line-height: 1.75;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
   .prose-balodec > * + * {
     margin-top: 1.25rem;

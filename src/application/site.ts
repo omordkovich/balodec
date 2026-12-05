@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { ProviderInfo } from "@/domain/legal";
-import type { AboutContent, SiteProfile } from "@/domain/site";
+import type { AboutContent, Project, SiteProfile } from "@/domain/site";
 import { container } from "./container";
 
 // Application-Schicht: Use Cases, die von der Präsentation (src/app, src/ui)
@@ -14,6 +14,10 @@ export function getSiteProfile(): SiteProfile {
 
 export function getAboutContent(): AboutContent {
   return container.siteContent.getAboutContent();
+}
+
+export function getProjects(): Project[] {
+  return container.siteContent.getProjects();
 }
 
 export function getProviderInfo(): ProviderInfo {

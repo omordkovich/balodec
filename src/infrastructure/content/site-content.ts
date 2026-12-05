@@ -1,4 +1,4 @@
-import type { AboutContent, SiteContentSource, SiteProfile } from "@/domain/site";
+import type { AboutContent, Project, SiteContentSource, SiteProfile } from "@/domain/site";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -14,6 +14,7 @@ const SITE_PROFILE: SiteProfile = {
   url: SITE_URL,
   locale: "de_DE",
   footerLinks: [
+    { href: "/projekte", label: "Projekte" },
     { href: "/about", label: "Über uns" },
     { href: "/impressum", label: "Impressum" },
     { href: "/datenschutz", label: "Datenschutz" },
@@ -46,7 +47,21 @@ const ABOUT_CONTENT: AboutContent = {
   ],
 };
 
+const PROJECTS: Project[] = [
+  {
+    name: "GASTZILLA",
+    logoSrc: "/projects/gastzilla-logo.svg",
+    logoAspectRatio: 1088 / 363,
+    tagline: "Schluss mit Zusagen-Chaos im Gruppenchat.",
+    description:
+      "Mit GASTZILLA erstellst du Online-Einladungen für Geburtstag, Hochzeit oder Grillabend, teilst sie per Link und behältst Zusagen und Gästeliste an einem Ort im Blick.",
+    url: "https://gastzilla.de",
+    linkLabel: "Zu gastzilla.de",
+  },
+];
+
 export const staticSiteContentSource: SiteContentSource = {
   getSiteProfile: () => SITE_PROFILE,
   getAboutContent: () => ABOUT_CONTENT,
+  getProjects: () => PROJECTS,
 };

@@ -11,7 +11,7 @@ export default function DatenschutzPage() {
   const p = getProviderInfo();
 
   return (
-    <ContentPage title="Datenschutzerklärung">
+    <ContentPage title={"Datenschutz­erklärung"}>
       <p>Stand: Dezember 2026</p>
 
       <section>
