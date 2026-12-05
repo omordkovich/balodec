@@ -1,33 +1,19 @@
 import { getCopyrightYear } from "@/application/clock";
 import { getSiteProfile } from "@/application/site";
-import { Logo } from "@/ui/brand/Logo";
+import { Wordmark } from "@/ui/brand/Wordmark";
 import { SiteFooter } from "@/ui/layout/SiteFooter";
-import { SkyScene } from "@/ui/scene/SkyScene";
 
 export default async function HomePage() {
   const site = getSiteProfile();
   const year = await getCopyrightYear();
 
   return (
-    <div className="relative flex min-h-svh flex-1 flex-col">
-      <SkyScene />
-
-      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
-        <div className="animate-float">
-          <Logo className="animate-rise h-36 w-36 drop-shadow-[0_0_40px_rgba(243,217,139,0.25)] sm:h-44 sm:w-44" />
-        </div>
-
-        <h1
-          className="animate-rise mt-8 font-display text-4xl font-semibold uppercase tracking-[0.32em] pl-[0.32em] text-dove sm:text-6xl"
-          style={{ animationDelay: "150ms" }}
-        >
-          {site.name}
+    <div className="flex min-h-svh flex-1 flex-col bg-[radial-gradient(90%_70%_at_50%_45%,var(--color-deep)_0%,var(--color-night)_75%)]">
+      <main className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+        <h1 className="w-full max-w-3xl">
+          <Wordmark title={site.name} className="h-auto w-full" />
         </h1>
-
-        <p
-          className="animate-rise mt-4 font-display text-xl italic text-gold-light/90 sm:text-2xl"
-          style={{ animationDelay: "300ms" }}
-        >
+        <p className="mt-8 text-base font-light tracking-[0.2em] text-sky-200/80 uppercase sm:mt-10 sm:text-lg">
           {site.slogan}
         </p>
       </main>

@@ -1,16 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { getSiteProfile } from "@/application/site";
 import "./globals.css";
 
-// next/font lädt die Schriften beim Build und liefert sie selbst aus –
+// next/font lädt die Schrift beim Build und liefert sie selbst aus –
 // keine Verbindung zu Google beim Seitenaufruf (DSGVO).
-const body = Inter({ variable: "--font-body", subsets: ["latin"] });
-const display = Cormorant_Garamond({
-  variable: "--font-display-face",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-});
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"] });
 
 const site = getSiteProfile();
 
@@ -31,12 +26,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d1a33",
+  themeColor: "#1f3b64",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className={`${body.variable} ${display.variable} h-full antialiased`}>
+    <html lang="de" className={`${montserrat.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );

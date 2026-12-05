@@ -1,38 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-night: #0d1a33;
-  --color-dusk: #24345e;
-  --color-dawn: #c98a5e;
-  --color-dove: #f8f5ee;
-  --color-gold-light: #f3d98b;
-  --color-gold: #e5bf63;
-  --color-gold-deep: #c9963f;
+  --color-night: #1f3b64;
+  --color-deep: #3a669f;
+  --color-ink: #e8f3fc;
 
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-face), ui-serif, Georgia, serif;
+  /* Hellblau-Töne des Schriftzugs */
+  --color-sky-100: #e3f2fd;
+  --color-sky-200: #c9e7fb;
+  --color-sky-300: #9fd3f7;
+  --color-sky-400: #6fb6ea;
 
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-rise: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-twinkle: twinkle 5s ease-in-out infinite;
-  --animate-drift: drift 110s linear infinite;
+}
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 0.25; }
-    50% { opacity: 0.9; }
-  }
-  @keyframes drift {
-    from { transform: translateX(0); }
-    to { transform: translateX(260%); }
-  }
+@theme inline {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -41,24 +23,17 @@
   }
   body {
     background-color: var(--color-night);
-    color: var(--color-dove);
+    color: var(--color-ink);
   }
   ::selection {
-    background-color: color-mix(in oklab, var(--color-gold) 40%, transparent);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    background-color: color-mix(in oklab, var(--color-sky-300) 35%, transparent);
   }
 }
 
 /* Typografie für Textseiten (Über uns, Impressum, Datenschutz). */
 @layer components {
   .prose-balodec {
-    color: color-mix(in oklab, var(--color-dove) 85%, transparent);
+    color: color-mix(in oklab, var(--color-ink) 85%, transparent);
     line-height: 1.75;
   }
   .prose-balodec > * + * {
@@ -68,19 +43,18 @@
     margin-top: 0.75rem;
   }
   .prose-balodec h2 {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     font-weight: 600;
-    color: var(--color-dove);
+    color: var(--color-sky-200);
     margin-top: 2.25rem;
   }
   .prose-balodec a {
-    color: var(--color-gold-light);
+    color: var(--color-sky-300);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   .prose-balodec a:hover {
-    color: var(--color-gold);
+    color: var(--color-sky-200);
   }
   .prose-balodec ul {
     list-style: disc;

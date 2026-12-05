@@ -39,4 +39,4 @@ Die Regeln werden per ESLint (`no-restricted-imports` in `eslint.config.mjs`) er
 
 - Slogan, Beschreibung, Footer-Links, „Über uns“-Text: `src/infrastructure/content/site-content.ts`
 - Impressumsdaten: `src/infrastructure/content/provider-info.ts`
-- Logo-Geometrie: `src/ui/brand/logo-paths.ts` (+ `src/app/icon.svg`, `public/brand/balodec-logo.svg`)
+- Logo: Original-SVGs in `design/`. `src/ui/brand/brand-paths.ts` und `src/app/icon.svg` werden daraus erzeugt.

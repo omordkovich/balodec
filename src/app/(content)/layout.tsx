@@ -8,7 +8,7 @@ export default async function ContentLayout({ children }: { children: ReactNode 
   const year = await getCopyrightYear();
 
   return (
-    <div className="relative flex min-h-svh flex-1 flex-col bg-[radial-gradient(120%_60%_at_50%_0%,var(--color-dusk)_0%,var(--color-night)_70%)]">
+    <div className="relative flex min-h-svh flex-1 flex-col bg-[radial-gradient(120%_60%_at_50%_0%,var(--color-deep)_0%,var(--color-night)_70%)]">
       {children}
       <SiteFooter siteName={site.name} links={site.footerLinks} year={year} />
     </div>

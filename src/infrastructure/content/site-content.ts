@@ -7,7 +7,7 @@ const SITE_URL =
     : "http://localhost:3000");
 
 const SITE_PROFILE: SiteProfile = {
-  name: "Balodec",
+  name: "BALODEC",
   slogan: "Ideen, die Flügel bekommen.",
   description:
     "Balodec entwickelt digitale Produkte aus Köln – durchdacht, leicht und mit Liebe zum Detail.",
