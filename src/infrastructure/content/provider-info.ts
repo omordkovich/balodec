@@ -11,7 +11,7 @@ const PROVIDER_INFO: ProviderInfo = {
   city: "Köln",
   countryCode: "DE",
   countryName: { de: "Deutschland", en: "Germany" },
-  email: "info@gastzilla.de",
+  email: "o.mordkovich@balodec.com",
   vatId: null,
   businessId: null,
 };
