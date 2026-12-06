@@ -104,7 +104,7 @@ const PROJECTS: Localized<Project[]> = {
       description:
         "Mit GASTZILLA erstellst du Online-Einladungen für Geburtstag, Hochzeit oder Grillabend, teilst sie per Link und behältst Zusagen und Gästeliste an einem Ort im Blick.",
       url: "https://gastzilla.de",
-      linkLabel: "Zu gastzilla.de",
+      linkLabel: "Zu GASTZILLA",
     },
   ],
   en: [
@@ -116,7 +116,7 @@ const PROJECTS: Localized<Project[]> = {
       description:
         "With GASTZILLA you create online invitations for birthdays, weddings or barbecues, share them via link and keep track of RSVPs and your guest list in one place.",
       url: "https://gastzilla.de/en",
-      linkLabel: "Visit gastzilla.de",
+      linkLabel: "Visit GASTZILLA",
     },
   ],
 };
