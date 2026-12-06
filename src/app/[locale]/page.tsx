@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { getCopyrightYear } from "@/application/clock";
 import { getSiteProfile } from "@/application/site";
 import { getStructuredData } from "@/application/structured-data";
 import { Wordmark } from "@/ui/brand/Wordmark";
-import { SiteFooter } from "@/ui/layout/SiteFooter";
 import { JsonLd } from "@/ui/seo/JsonLd";
-import { pageMetadata } from "./_seo/page-metadata";
+import { PageFooter } from "../_components/PageFooter";
+import { resolveLocale } from "../_i18n/locale";
+import { pageMetadata } from "../_seo/page-metadata";
 
-export const metadata: Metadata = pageMetadata("home");
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  return pageMetadata(await resolveLocale(params), "home");
+}
 
-export default async function HomePage() {
-  const site = getSiteProfile();
-  const year = await getCopyrightYear();
+export default async function HomePage({ params }: PageProps<"/[locale]">) {
+  const locale = await resolveLocale(params);
+  const site = getSiteProfile(locale);
 
   return (
     <div className="flex min-h-svh flex-1 flex-col bg-[radial-gradient(90%_70%_at_50%_45%,var(--color-deep)_0%,var(--color-night)_75%)]">
-      <JsonLd data={getStructuredData("home")} />
+      <JsonLd data={getStructuredData(locale, "home")} />
 
       <main className="flex flex-1 flex-col items-center justify-center px-6 text-center">
         <h1 className="w-full max-w-3xl">
@@ -27,7 +29,7 @@ export default async function HomePage() {
         </p>
       </main>
 
-      <SiteFooter siteName={site.name} links={site.footerLinks} year={year} />
+      <PageFooter locale={locale} pageKey="home" />
     </div>
   );
 }

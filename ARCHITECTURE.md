@@ -6,7 +6,8 @@ ohne bestehende Seiten umzubauen.
 
 ```
 src/
-├── app/             Präsentation – Next.js-Routen, Layouts, Metadaten, Favicon (icon.svg)
+├── proxy.ts         Domain → Sprache (balodec.de → de, balodec.com → en), übersetzte Pfade
+├── app/             Präsentation – Next.js-Routen (Seiten unter app/[locale]/), Metadaten
 ├── ui/              Präsentation – wiederverwendbare Komponenten (Logo, Szene, Footer …)
 ├── application/     Use Cases + Composition Root (container.ts) – nur serverseitig
 ├── domain/          Typen, Regeln und Ports (Interfaces) – frameworkfrei
@@ -51,5 +52,20 @@ Die Regeln werden per ESLint (`no-restricted-imports` in `eslint.config.mjs`) er
 - `/llms.txt` fasst die Website für KI-Assistenten zusammen (`src/app/llms.txt/route.ts`).
 - Generierte Bilder: `/opengraph-image` (Linkvorschau), `/apple-icon`, `/logo.png` (Logo für JSON-LD).
 
-Neue Seite anlegen: Eintrag in `PAGES` ergänzen, in der Seite `pageMetadata("<key>")` und
-`<JsonLd data={getStructuredData("<key>")} />` verwenden.
+Neue Seite anlegen: `PageKey` in `src/domain/site.ts` erweitern, Eintrag je Sprache in `PAGES`,
+Ordner `src/app/[locale]/(content)/<key>/` mit `pageMetadata(locale, "<key>")` und `<ContentShell>` anlegen.
+
+## Mehrsprachigkeit (DE/EN)
+
+- Eine Domain pro Sprache: **balodec.de** = Deutsch, **balodec.com** = Englisch – ein Vercel-Projekt.
+- `src/proxy.ts` liest den Host und schreibt öffentliche Pfade auf interne Routen um:
+  `balodec.com/imprint` → `app/[locale]/(content)/impressum` mit `locale = "en"`.
+  Pfade der anderen Sprache werden umgeleitet (`balodec.com/impressum` → `/imprint`).
+- Öffentliche Pfade, Titel und Footer-Beschriftungen pro Sprache: `PAGES` in
+  `src/infrastructure/content/site-content.ts`. Routing-Logik: `src/application/routing.ts`.
+- Jede Seite setzt Canonical und hreflang (de-DE, en-US, x-default) auf die jeweils andere Domain.
+  `robots.txt`, `sitemap.xml` und `llms.txt` liefern je Domain die passende Sprache.
+- Lokal: `http://localhost:3000` zeigt Deutsch, `http://en.localhost:3000` Englisch.
+  Auf Vorschau-Domains (z. B. `*.vercel.app`) sind `/de/...` und `/en/...` direkt aufrufbar.
+- Domains per Umgebungsvariable überschreibbar: `NEXT_PUBLIC_SITE_URL_DE`, `NEXT_PUBLIC_SITE_URL_EN`.
+- Oberflächentexte (Footer, 404): `src/ui/i18n/ui-messages.ts`; Rechtstexte: `src/ui/legal/`.

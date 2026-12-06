@@ -1,49 +1,59 @@
 import "server-only";
 
-import type { SitePage } from "@/domain/site";
-import { getPages, getProjects, getProviderInfo, getSiteProfile } from "./site";
+import { DEFAULT_LOCALE, LANGUAGE_TAGS, type Locale } from "@/domain/i18n";
+import type { PageKey } from "@/domain/site";
+import { absoluteUrl, siteUrl } from "./routing";
+import { getPage, getProjects, getProviderInfo, getSiteProfile } from "./site";
 
 // Use Cases für strukturierte Daten (schema.org / JSON-LD). Suchmaschinen und
 // KI-Assistenten lesen daraus, wer BALODEC ist, wo es sitzt und welche
-// Produkte dazugehören.
+// Produkte dazugehören. Organisation und Person haben sprachunabhängige IDs
+// (auf der deutschen Hauptdomain), damit beide Sprachversionen dieselbe
+// Entität beschreiben.
 
 type JsonLd = Record<string, unknown>;
 
-const abs = (path: string) => new URL(path, getSiteProfile().url).toString();
+const onDomain = (locale: Locale, path: string) => new URL(path, siteUrl(locale)).toString();
 
 const ids = {
-  organization: () => abs("/#organization"),
-  website: () => abs("/#website"),
-  founder: () => abs("/#founder"),
-  project: (name: string) => abs(`/projekte#${name.toLowerCase()}`),
+  organization: () => onDomain(DEFAULT_LOCALE, "/#organization"),
+  founder: () => onDomain(DEFAULT_LOCALE, "/#founder"),
+  website: (locale: Locale) => onDomain(locale, "/#website"),
+  project: (locale: Locale, id: string) => `${absoluteUrl(locale, "projekte")}#${id}`,
 };
 
-function organizationNode(): JsonLd {
-  const site = getSiteProfile();
+function organizationNode(locale: Locale): JsonLd {
+  const site = getSiteProfile(locale);
   const provider = getProviderInfo();
-  const [postalCode, ...cityParts] = provider.postalCodeAndCity.split(" ");
 
   return {
     "@type": "Organization",
     "@id": ids.organization(),
     name: site.name,
-    url: abs("/"),
-    logo: { "@type": "ImageObject", url: abs("/logo.png"), width: 512, height: 512 },
-    image: abs("/opengraph-image"),
+    url: onDomain(DEFAULT_LOCALE, "/"),
+    sameAs: [onDomain("en", "/")],
+    logo: {
+      "@type": "ImageObject",
+      url: onDomain(DEFAULT_LOCALE, "/logo.png"),
+      width: 512,
+      height: 512,
+    },
+    image: onDomain(locale, `/og/${locale}`),
     slogan: site.slogan,
     description: site.description,
     email: provider.email,
     address: {
       "@type": "PostalAddress",
       streetAddress: provider.street,
-      postalCode,
-      addressLocality: cityParts.join(" "),
-      addressCountry: "DE",
+      postalCode: provider.postalCode,
+      addressLocality: provider.city,
+      addressCountry: provider.countryCode,
     },
-    areaServed: { "@type": "Country", name: "Deutschland" },
+    areaServed: ["DE", "Worldwide"],
     knowsAbout: site.keywords,
+    knowsLanguage: ["de", "en"],
     founder: { "@id": ids.founder() },
-    owns: getProjects().map((p) => ({ "@id": ids.project(p.name) })),
+    owns: getProjects(locale).map((p) => ({ "@id": ids.project(locale, p.id) })),
   };
 }
 
@@ -56,36 +66,36 @@ function founderNode(): JsonLd {
   };
 }
 
-function websiteNode(): JsonLd {
-  const site = getSiteProfile();
+function websiteNode(locale: Locale): JsonLd {
+  const site = getSiteProfile(locale);
   return {
     "@type": "WebSite",
-    "@id": ids.website(),
-    url: abs("/"),
+    "@id": ids.website(locale),
+    url: onDomain(locale, "/"),
     name: site.name,
     description: site.description,
-    inLanguage: "de-DE",
+    inLanguage: LANGUAGE_TAGS[locale],
     publisher: { "@id": ids.organization() },
   };
 }
 
-function projectNodes(): JsonLd[] {
-  return getProjects().map((p) => ({
+function projectNodes(locale: Locale): JsonLd[] {
+  return getProjects(locale).map((p) => ({
     "@type": "WebApplication",
-    "@id": ids.project(p.name),
+    "@id": ids.project(locale, p.id),
     name: p.name,
     url: p.url,
     description: `${p.tagline} ${p.description}`,
     applicationCategory: "LifestyleApplication",
     applicationSubCategory: p.category,
     operatingSystem: "Web",
-    inLanguage: "de-DE",
-    image: abs(p.logoSrc),
+    inLanguage: LANGUAGE_TAGS[locale],
+    image: onDomain(locale, p.logoSrc),
     creator: { "@id": ids.organization() },
   }));
 }
 
-const PAGE_TYPES: Record<SitePage["key"], string> = {
+const PAGE_TYPES: Record<PageKey, string> = {
   home: "WebPage",
   projekte: "CollectionPage",
   about: "AboutPage",
@@ -93,34 +103,41 @@ const PAGE_TYPES: Record<SitePage["key"], string> = {
   datenschutz: "WebPage",
 };
 
-function pageNode(page: SitePage): JsonLd {
+function pageNode(locale: Locale, key: PageKey): JsonLd {
+  const page = getPage(locale, key);
+  const url = absoluteUrl(locale, key);
   const node: JsonLd = {
-    "@type": PAGE_TYPES[page.key],
-    "@id": abs(page.path),
-    url: abs(page.path),
+    "@type": PAGE_TYPES[key],
+    "@id": url,
+    url,
     name: page.title,
     description: page.description,
-    inLanguage: "de-DE",
-    isPartOf: { "@id": ids.website() },
+    inLanguage: LANGUAGE_TAGS[locale],
+    isPartOf: { "@id": ids.website(locale) },
     about: { "@id": ids.organization() },
   };
 
-  if (page.key !== "home") {
+  if (key !== "home") {
     node.breadcrumb = {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: getSiteProfile().name, item: abs("/") },
-        { "@type": "ListItem", position: 2, name: page.title, item: abs(page.path) },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: getSiteProfile(locale).name,
+          item: absoluteUrl(locale, "home"),
+        },
+        { "@type": "ListItem", position: 2, name: page.title, item: url },
       ],
     };
   }
-  if (page.key === "projekte") {
+  if (key === "projekte") {
     node.mainEntity = {
       "@type": "ItemList",
-      itemListElement: getProjects().map((p, i) => ({
+      itemListElement: getProjects(locale).map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        item: { "@id": ids.project(p.name) },
+        item: { "@id": ids.project(locale, p.id) },
       })),
     };
   }
@@ -128,12 +145,15 @@ function pageNode(page: SitePage): JsonLd {
 }
 
 /** Vollständiger JSON-LD-Graph für eine Seite. */
-export function getStructuredData(key: SitePage["key"]): JsonLd {
-  const page = getPages().find((p) => p.key === key);
-  if (!page) throw new Error(`Unbekannte Seite: ${key}`);
-
+export function getStructuredData(locale: Locale, key: PageKey): JsonLd {
   return {
     "@context": "https://schema.org",
-    "@graph": [organizationNode(), founderNode(), websiteNode(), ...projectNodes(), pageNode(page)],
+    "@graph": [
+      organizationNode(locale),
+      founderNode(),
+      websiteNode(locale),
+      ...projectNodes(locale),
+      pageNode(locale, key),
+    ],
   };
 }

@@ -1,31 +1,13 @@
-export type NavLink = {
-  href: string;
-  label: string;
-};
+import type { Locale } from "./i18n";
 
 export type SiteProfile = {
   name: string;
   slogan: string;
   description: string;
-  /** Absolute Basis-URL, z. B. für OpenGraph. */
+  /** Absolute Basis-URL der Domain dieser Sprache, z. B. https://balodec.com. */
   url: string;
-  locale: string;
-  /** Themen, für die Balodec gefunden werden soll (Meta-Keywords, JSON-LD knowsAbout). */
+  /** Themen, für die BALODEC gefunden werden soll (Meta-Keywords, JSON-LD knowsAbout). */
   keywords: string[];
-  footerLinks: NavLink[];
-};
-
-export type PageKey = "home" | "projekte" | "about" | "impressum" | "datenschutz";
-
-/** SEO-Angaben einer Seite – Quelle für Metadaten, Sitemap und llms.txt. */
-export type SitePage = {
-  key: PageKey;
-  path: string;
-  /** Seitentitel ohne Markenzusatz (der kommt per Template). */
-  title: string;
-  description: string;
-  sitemapPriority: number;
-  changeFrequency: "weekly" | "monthly" | "yearly";
 };
 
 export type AboutSection = {
@@ -34,12 +16,13 @@ export type AboutSection = {
 };
 
 export type AboutContent = {
-  title: string;
   intro: string;
   sections: AboutSection[];
 };
 
 export type Project = {
+  /** Stabile ID, z. B. als Anker (#gastzilla) und für JSON-LD. */
+  id: string;
   name: string;
   /** Pfad zum Logo unter public/. */
   logoSrc: string;
@@ -47,15 +30,32 @@ export type Project = {
   logoAspectRatio: number;
   tagline: string;
   description: string;
-  /** Kategorie für strukturierte Daten, z. B. "Online-Einladungen & Gästeliste". */
+  /** Kategorie für strukturierte Daten. */
   category: string;
   url: string;
   linkLabel: string;
 };
 
+/** Interne Seitenschlüssel – zugleich die Ordnernamen unter src/app/[locale]. */
+export type PageKey = "home" | "projekte" | "about" | "impressum" | "datenschutz";
+
+/** SEO- und Navigationsangaben einer Seite in einer Sprache. */
+export type SitePage = {
+  key: PageKey;
+  /** Öffentlicher Pfad auf der Domain dieser Sprache, z. B. /imprint. */
+  path: string;
+  /** Seitentitel ohne Markenzusatz (der kommt per Template). */
+  title: string;
+  /** Beschriftung im Footer; null = nicht im Footer. */
+  navLabel: string | null;
+  description: string;
+  sitemapPriority: number;
+  changeFrequency: "weekly" | "monthly" | "yearly";
+};
+
 export interface SiteContentSource {
-  getSiteProfile(): SiteProfile;
-  getAboutContent(): AboutContent;
-  getProjects(): Project[];
-  getPages(): SitePage[];
+  getSiteProfile(locale: Locale): SiteProfile;
+  getAboutContent(locale: Locale): AboutContent;
+  getProjects(locale: Locale): Project[];
+  getPages(locale: Locale): SitePage[];
 }

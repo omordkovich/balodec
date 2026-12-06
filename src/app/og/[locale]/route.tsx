@@ -1,14 +1,18 @@
 import { ImageResponse } from "next/og";
 import { getSiteProfile } from "@/application/site";
+import { isLocale, LOCALES } from "@/domain/i18n";
 import { WORDMARK_ASPECT, wordmarkDataUrl } from "@/ui/brand/brand-svg";
 
-// Vorschaubild für Links in Messengern, sozialen Netzwerken und Suchergebnissen.
-export const alt = "BALODEC – Ideen, die Flügel bekommen.";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// Vorschaubild (1200×630) pro Sprache: /og/de und /og/en.
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
 
-export default function OpengraphImage() {
-  const site = getSiteProfile();
+export async function GET(_request: Request, { params }: RouteContext<"/og/[locale]">) {
+  const { locale } = await params;
+  if (!isLocale(locale)) return new Response("Not found", { status: 404 });
+
+  const site = getSiteProfile(locale);
   const wordmarkWidth = 900;
 
   return new ImageResponse(
@@ -45,6 +49,6 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    size,
+    { width: 1200, height: 630 },
   );
 }

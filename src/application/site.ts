@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { Locale } from "@/domain/i18n";
 import type { ProviderInfo } from "@/domain/legal";
 import type { AboutContent, PageKey, Project, SitePage, SiteProfile } from "@/domain/site";
 import { container } from "./container";
@@ -8,25 +9,25 @@ import { container } from "./container";
 // aufgerufen werden. Die Präsentation kennt nur diese Funktionen, nie die
 // Infrastruktur direkt.
 
-export function getSiteProfile(): SiteProfile {
-  return container.siteContent.getSiteProfile();
+export function getSiteProfile(locale: Locale): SiteProfile {
+  return container.siteContent.getSiteProfile(locale);
 }
 
-export function getAboutContent(): AboutContent {
-  return container.siteContent.getAboutContent();
+export function getAboutContent(locale: Locale): AboutContent {
+  return container.siteContent.getAboutContent(locale);
 }
 
-export function getProjects(): Project[] {
-  return container.siteContent.getProjects();
+export function getProjects(locale: Locale): Project[] {
+  return container.siteContent.getProjects(locale);
 }
 
-export function getPages(): SitePage[] {
-  return container.siteContent.getPages();
+export function getPages(locale: Locale): SitePage[] {
+  return container.siteContent.getPages(locale);
 }
 
-export function getPage(key: PageKey): SitePage {
-  const page = getPages().find((p) => p.key === key);
-  if (!page) throw new Error(`Unbekannte Seite: ${key}`);
+export function getPage(locale: Locale, key: PageKey): SitePage {
+  const page = getPages(locale).find((p) => p.key === key);
+  if (!page) throw new Error(`Unbekannte Seite: ${key} (${locale})`);
   return page;
 }
 

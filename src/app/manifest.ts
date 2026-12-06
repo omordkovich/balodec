@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
+
+// Sprachneutral; Name und Beschreibung aus der deutschen Hauptversion.
 import { getSiteProfile } from "@/application/site";
 
 export default function manifest(): MetadataRoute.Manifest {
-  const site = getSiteProfile();
+  const site = getSiteProfile("de");
   return {
     name: site.name,
     short_name: site.name,
