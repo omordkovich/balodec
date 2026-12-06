@@ -26,6 +26,8 @@ export type Project = {
   name: string;
   /** Pfad zum Logo unter public/. */
   logoSrc: string;
+  /** Alternativtext des Logos. */
+  logoAlt: string;
   /** Seitenverhältnis des Logos (Breite / Höhe). */
   logoAspectRatio: number;
   tagline: string;

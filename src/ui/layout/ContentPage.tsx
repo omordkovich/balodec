@@ -5,20 +5,21 @@ import { Wordmark } from "@/ui/brand/Wordmark";
 type ContentPageProps = {
   title: string;
   homeLinkLabel: string;
+  wordmarkAlt: string;
   children: ReactNode;
 };
 
 // Gemeinsamer Rahmen für Textseiten (Über uns, Projekte, Impressum, Datenschutz).
-export function ContentPage({ title, homeLinkLabel, children }: ContentPageProps) {
+export function ContentPage({ title, homeLinkLabel, wordmarkAlt, children }: ContentPageProps) {
   return (
     <>
       <header className="mx-auto flex w-full max-w-3xl justify-center px-6 pt-10 sm:pt-16">
         <Link
           href="/"
-          aria-label={homeLinkLabel}
+          title={homeLinkLabel}
           className="inline-block rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60"
         >
-          <Wordmark className="h-6 w-auto opacity-90 hover:opacity-100" />
+          <Wordmark alt={wordmarkAlt} className="h-6 w-auto opacity-90 hover:opacity-100" />
         </Link>
       </header>
 

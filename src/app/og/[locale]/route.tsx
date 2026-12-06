@@ -33,7 +33,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/og/[loca
           src={wordmarkDataUrl("#c9e7fb")}
           width={wordmarkWidth}
           height={Math.round(wordmarkWidth / WORDMARK_ASPECT)}
-          alt=""
+          alt={`${site.name} – ${site.slogan}`}
         />
         <div
           style={{

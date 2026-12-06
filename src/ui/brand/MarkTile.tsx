@@ -16,7 +16,7 @@ export function MarkTile({ size, rounded = true }: { size: number; rounded?: boo
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={markDataUrl("#9fd3f7")} width={markSize} height={markSize} alt="" />
+      <img src={markDataUrl("#9fd3f7")} width={markSize} height={markSize} alt="BALODEC-Bildmarke: O mit Taube" />
     </div>
   );
 }

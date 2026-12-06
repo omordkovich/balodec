@@ -7,7 +7,7 @@ import { UI_MESSAGES } from "@/ui/i18n/ui-messages";
 export function NotFoundView() {
   return (
     <main className="flex min-h-svh flex-1 flex-col items-center justify-center bg-[radial-gradient(90%_70%_at_50%_45%,var(--color-deep)_0%,var(--color-night)_75%)] px-6 text-center">
-      <Wordmark title="BALODEC" className="h-auto w-full max-w-sm" />
+      <Wordmark alt={UI_MESSAGES.de.wordmarkAlt} className="h-auto w-full max-w-sm" />
       {LOCALES.map((locale, i) => {
         const t = UI_MESSAGES[locale];
         const Heading = i === 0 ? "h1" : "p";

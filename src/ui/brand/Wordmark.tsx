@@ -3,21 +3,17 @@ import { WORDMARK_PATHS, WORDMARK_VIEWBOX } from "./brand-paths";
 
 type WordmarkProps = {
   className?: string;
-  /** Zugänglicher Name; leer lassen, wenn daneben schon Text steht. */
-  title?: string;
+  /** Alternativtext (wie alt bei <img>): wird als <title> und aria-label gesetzt. */
+  alt: string;
 };
 
 // BALODEC-Schriftzug (Original-SVG aus design/) in hellblauem Verlauf.
-export function Wordmark({ className, title }: WordmarkProps) {
+export function Wordmark({ className, alt }: WordmarkProps) {
   const gradientId = useId();
+  const titleId = useId();
   return (
-    <svg
-      viewBox={WORDMARK_VIEWBOX}
-      className={className}
-      role={title ? "img" : undefined}
-      aria-label={title}
-      aria-hidden={title ? undefined : true}
-    >
+    <svg viewBox={WORDMARK_VIEWBOX} className={className} role="img" aria-labelledby={titleId}>
+      <title id={titleId}>{alt}</title>
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="var(--color-sky-200)" />

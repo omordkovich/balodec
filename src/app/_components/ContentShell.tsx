@@ -22,7 +22,11 @@ export function ContentShell({ locale, pageKey, heading, children }: ContentShel
   return (
     <>
       <JsonLd data={getStructuredData(locale, pageKey)} />
-      <ContentPage title={heading ?? page.title} homeLinkLabel={UI_MESSAGES[locale].homeLinkLabel}>
+      <ContentPage
+        title={heading ?? page.title}
+        homeLinkLabel={UI_MESSAGES[locale].homeLinkLabel}
+        wordmarkAlt={UI_MESSAGES[locale].wordmarkAlt}
+      >
         {children}
       </ContentPage>
       <PageFooter locale={locale} pageKey={pageKey} />

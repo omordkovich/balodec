@@ -4,6 +4,8 @@ import type { Localized } from "@/domain/i18n";
 export type UiMessages = {
   footerNavLabel: string;
   homeLinkLabel: string;
+  /** Alternativtext des Schriftzugs im Seitenkopf. */
+  wordmarkAlt: string;
   languageNavLabel: string;
   languageNames: Localized<string>;
   notFoundTitle: string;
@@ -15,6 +17,7 @@ export const UI_MESSAGES: Localized<UiMessages> = {
   de: {
     footerNavLabel: "Rechtliches und Informationen",
     homeLinkLabel: "BALODEC – zur Startseite",
+    wordmarkAlt: "BALODEC-Logo: Schriftzug, das O als Taube",
     languageNavLabel: "Sprache",
     languageNames: { de: "Deutsch", en: "English" },
     notFoundTitle: "Seite nicht gefunden",
@@ -24,6 +27,7 @@ export const UI_MESSAGES: Localized<UiMessages> = {
   en: {
     footerNavLabel: "Legal and information",
     homeLinkLabel: "BALODEC – home",
+    wordmarkAlt: "BALODEC logo: wordmark with a dove forming the O",
     languageNavLabel: "Language",
     languageNames: { de: "Deutsch", en: "English" },
     notFoundTitle: "Page not found",

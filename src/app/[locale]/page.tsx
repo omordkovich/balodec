@@ -21,8 +21,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <main className="flex flex-1 flex-col items-center justify-center px-6 text-center">
         <h1 className="w-full max-w-3xl">
-          <span className="sr-only">{site.name}</span>
-          <Wordmark className="h-auto w-full" />
+          <Wordmark alt={site.name} className="h-auto w-full" />
         </h1>
         <p className="mt-8 text-base font-light tracking-[0.2em] text-sky-200/80 uppercase sm:mt-10 sm:text-lg">
           {site.slogan}

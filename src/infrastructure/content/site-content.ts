@@ -98,6 +98,7 @@ const PROJECTS: Localized<Project[]> = {
   de: [
     {
       ...GASTZILLA_BASE,
+      logoAlt: "GASTZILLA-Logo – Online-Einladungen mit Zusagen und Gästeliste",
       tagline: "Schluss mit Zusagen-Chaos im Gruppenchat.",
       category: "Online-Einladungen, Zusagen und Gästeliste",
       description:
@@ -109,6 +110,7 @@ const PROJECTS: Localized<Project[]> = {
   en: [
     {
       ...GASTZILLA_BASE,
+      logoAlt: "GASTZILLA logo – online invitations with RSVPs and guest list",
       tagline: "No more RSVP chaos in the group chat.",
       category: "Online invitations, RSVPs and guest list",
       description:

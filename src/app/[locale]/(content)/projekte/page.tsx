@@ -26,7 +26,7 @@ export default async function ProjektePage({ params }: PageProps<"/[locale]/proj
             >
               <Image
                 src={project.logoSrc}
-                alt={project.name}
+                alt={project.logoAlt}
                 width={Math.round(56 * project.logoAspectRatio)}
                 height={56}
                 className="h-14 w-auto"
