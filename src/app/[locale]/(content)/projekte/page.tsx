@@ -36,11 +36,15 @@ export default async function ProjektePage({ params }: PageProps<"/[locale]/proj
           </h2>
           <p className="text-lg font-medium text-sky-200">{project.tagline}</p>
           <p>{project.description}</p>
-          <p>
-            <a href={project.url} target="_blank" rel="noopener">
-              {project.linkLabel} →
-            </a>
-          </p>
+          <ul className="!list-none !pl-0">
+            {[{ label: project.linkLabel, url: project.url }, ...project.socialLinks].map((link) => (
+              <li key={link.url}>
+                <a href={link.url} target="_blank" rel="noopener">
+                  {link.label} →
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       ))}
     </ContentShell>

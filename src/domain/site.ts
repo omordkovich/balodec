@@ -20,6 +20,12 @@ export type AboutContent = {
   sections: AboutSection[];
 };
 
+/** Weiterer Link eines Projekts, z. B. ein Social-Media-Profil. */
+export type ProjectLink = {
+  label: string;
+  url: string;
+};
+
 export type Project = {
   /** Stabile ID, z. B. als Anker (#gastzilla) und für JSON-LD. */
   id: string;
@@ -36,6 +42,8 @@ export type Project = {
   category: string;
   url: string;
   linkLabel: string;
+  /** Profile in sozialen Netzwerken – erscheinen unter dem Hauptlink und als sameAs im JSON-LD. */
+  socialLinks: ProjectLink[];
 };
 
 /** Interne Seitenschlüssel – zugleich die Ordnernamen unter src/app/[locale]. */

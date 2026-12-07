@@ -85,6 +85,7 @@ function projectNodes(locale: Locale): JsonLd[] {
     "@id": ids.project(locale, p.id),
     name: p.name,
     url: p.url,
+    ...(p.socialLinks.length > 0 && { sameAs: p.socialLinks.map((l) => l.url) }),
     description: `${p.tagline} ${p.description}`,
     applicationCategory: "LifestyleApplication",
     applicationSubCategory: p.category,

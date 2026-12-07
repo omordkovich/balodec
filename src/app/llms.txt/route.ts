@@ -54,7 +54,7 @@ export function GET(request: Request) {
       .flatMap((s) => [`${s.heading}: ${s.paragraphs.join(" ")}`, ""]),
     `## ${t.projects}`,
     "",
-    ...getProjects(locale).map((p) => `- [${p.name}](${p.url}): ${p.tagline} ${p.description}`),
+    ...getProjects(locale).map((p) => `- [${p.name}](${p.url}): ${p.tagline} ${p.description}${p.socialLinks.map((l) => ` [${l.label}](${l.url})`).join("")}`),
     "",
     `## ${t.pages}`,
     "",
