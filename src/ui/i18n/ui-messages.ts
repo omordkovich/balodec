@@ -11,6 +11,8 @@ export type UiMessages = {
   notFoundTitle: string;
   notFoundText: string;
   backHome: string;
+  /** Text der Ladeanzeige, ohne Punkte. */
+  loading: string;
 };
 
 export const UI_MESSAGES: Localized<UiMessages> = {
@@ -23,6 +25,7 @@ export const UI_MESSAGES: Localized<UiMessages> = {
     notFoundTitle: "Seite nicht gefunden",
     notFoundText: "Die gesuchte Seite gibt es leider nicht.",
     backHome: "Zur Startseite",
+    loading: "Lädt",
   },
   en: {
     footerNavLabel: "Legal and information",
@@ -33,5 +36,6 @@ export const UI_MESSAGES: Localized<UiMessages> = {
     notFoundTitle: "Page not found",
     notFoundText: "Sorry, the page you are looking for does not exist.",
     backHome: "Back to home",
+    loading: "Loading",
   },
 };

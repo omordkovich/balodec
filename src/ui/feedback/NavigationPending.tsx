@@ -2,6 +2,8 @@
 
 import { useLinkStatus } from "next/link";
 import { createPortal } from "react-dom";
+import { DEFAULT_LOCALE, isLocale } from "@/domain/i18n";
+import { UI_MESSAGES } from "@/ui/i18n/ui-messages";
 import { LoadingIndicator } from "./LoadingIndicator";
 
 // Gehört als Kind in einen <Link>. Wartet der Seitenwechsel, erscheint nach kurzer
@@ -11,9 +13,12 @@ import { LoadingIndicator } from "./LoadingIndicator";
 export function NavigationPending() {
   const { pending } = useLinkStatus();
   if (!pending) return null;
+  // Erst nach einem Klick gerendert, daher ist document verfügbar; die Sprache steht in <html lang>.
+  const lang = document.documentElement.lang;
+  const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   return createPortal(
     <div className="loading-overlay fixed inset-0 z-50 flex items-center justify-center bg-night/90 px-6 backdrop-blur-sm">
-      <LoadingIndicator />
+      <LoadingIndicator label={UI_MESSAGES[locale].loading} />
     </div>,
     document.body,
   );
