@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavigationPending } from "@/ui/feedback/NavigationPending";
 import { LOCALES } from "@/domain/i18n";
 import { Wordmark } from "@/ui/brand/Wordmark";
 import { UI_MESSAGES } from "@/ui/i18n/ui-messages";
@@ -23,6 +24,7 @@ export function NotFoundView() {
         className="mt-10 rounded-full border border-sky-300/40 px-6 py-2 text-sky-200 hover:bg-sky-300/10"
       >
         {UI_MESSAGES.de.backHome} · {UI_MESSAGES.en.backHome}
+        <NavigationPending />
       </Link>
     </main>
   );

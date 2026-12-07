@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavigationPending } from "@/ui/feedback/NavigationPending";
 import type { Locale } from "@/domain/i18n";
 import { UI_MESSAGES } from "@/ui/i18n/ui-messages";
 
@@ -29,6 +30,7 @@ export function SiteFooter({ locale, siteName, year, links, languages }: SiteFoo
           className={`w-full text-center font-semibold tracking-[0.25em] text-sky-200/80 uppercase hover:text-sky-100 sm:w-auto ${focusRing}`}
         >
           © {year} {siteName}
+          <NavigationPending />
         </Link>
 
         <nav aria-label={t.footerNavLabel} className="contents">
@@ -39,6 +41,7 @@ export function SiteFooter({ locale, siteName, year, links, languages }: SiteFoo
               className={`hover:text-sky-200 focus-visible:text-sky-200 ${focusRing}`}
             >
               {link.label}
+              <NavigationPending />
             </Link>
           ))}
         </nav>

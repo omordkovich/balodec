@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Wordmark } from "@/ui/brand/Wordmark";
+import { NavigationPending } from "@/ui/feedback/NavigationPending";
 
 type ContentPageProps = {
   title: string;
@@ -20,6 +21,7 @@ export function ContentPage({ title, homeLinkLabel, wordmarkAlt, children }: Con
           className="inline-block rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60"
         >
           <Wordmark alt={wordmarkAlt} className="h-6 w-auto opacity-90 hover:opacity-100" />
+          <NavigationPending />
         </Link>
       </header>
 
