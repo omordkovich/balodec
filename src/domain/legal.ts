@@ -16,9 +16,9 @@ export type ProviderInfo = {
   countryCode: string;
   countryName: Localized<string>;
   email: string;
-  /** USt-IdNr. nach § 27a UStG – nur wenn vorhanden. */
+  /** USt-IdNr. nach § 27a UStG - nur wenn vorhanden. */
   vatId: string | null;
-  /** Wirtschafts-IdNr. nach § 139c AO – nur wenn vorhanden. */
+  /** Wirtschafts-IdNr. nach § 139c AO - nur wenn vorhanden. */
   businessId: string | null;
 };
 

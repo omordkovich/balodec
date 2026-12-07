@@ -32,7 +32,7 @@ const LABELS = {
   },
 } as const;
 
-// /llms.txt – kompakte Zusammenfassung der Website für KI-Assistenten
+// /llms.txt - kompakte Zusammenfassung der Website für KI-Assistenten
 // (Vorschlag von llmstxt.org), in der Sprache der aufgerufenen Domain.
 export function GET(request: Request) {
   const locale: Locale = requestLocale(request);

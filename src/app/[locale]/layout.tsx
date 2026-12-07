@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   return {
     metadataBase: new URL(siteUrl(locale)),
     title: {
-      default: `${site.name} – ${site.slogan}`,
+      default: `${site.name} - ${site.slogan}`,
       template: `%s · ${site.name}`,
     },
     description: site.description,

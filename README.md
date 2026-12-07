@@ -1,6 +1,6 @@
 # Balodec
 
-Landing Page von Balodec – Next.js (App Router), TypeScript, Tailwind CSS v4.
+Landing Page von Balodec - Next.js (App Router), TypeScript, Tailwind CSS v4.
 
 ## Entwicklung
 

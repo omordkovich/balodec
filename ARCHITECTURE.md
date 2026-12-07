@@ -7,10 +7,10 @@ ohne bestehende Seiten umzubauen.
 ```
 src/
 ├── proxy.ts         Domain → Sprache (balodec.de → de, balodec.com → en), übersetzte Pfade
-├── app/             Präsentation – Next.js-Routen (Seiten unter app/[locale]/), Metadaten
-├── ui/              Präsentation – wiederverwendbare Komponenten (Logo, Szene, Footer …)
-├── application/     Use Cases + Composition Root (container.ts) – nur serverseitig
-├── domain/          Typen, Regeln und Ports (Interfaces) – frameworkfrei
+├── app/             Präsentation - Next.js-Routen (Seiten unter app/[locale]/), Metadaten
+├── ui/              Präsentation - wiederverwendbare Komponenten (Logo, Szene, Footer …)
+├── application/     Use Cases + Composition Root (container.ts) - nur serverseitig
+├── domain/          Typen, Regeln und Ports (Interfaces) - frameworkfrei
 └── infrastructure/  Implementierungen der Ports (heute: statische Inhalte)
 ```
 
@@ -24,17 +24,17 @@ Abhängigkeiten zeigen immer nach innen zur Domain:
 | `ui`             | `domain`                                  |
 | `application`    | `domain`, `infrastructure` (nur `container.ts`) |
 | `infrastructure` | `domain`                                  |
-| `domain`         | –                                         |
+| `domain`         | -                                         |
 
 Die Regeln werden per ESLint (`no-restricted-imports` in `eslint.config.mjs`) erzwungen.
 
 ## Eine neue Funktion hinzufügen (Beispiel: Kontaktformular)
 
-1. **domain/** – Typ `ContactRequest` und Port `ContactMailer` definieren.
-2. **infrastructure/** – Implementierung, z. B. `resend-mailer.ts`.
-3. **application/** – Use Case `sendContactRequest()` + Port im `container.ts` verdrahten.
-4. **app/** – Route `/kontakt` mit Server Action, die nur den Use Case aufruft.
-5. **ui/** – Formular-Komponente.
+1. **domain/** - Typ `ContactRequest` und Port `ContactMailer` definieren.
+2. **infrastructure/** - Implementierung, z. B. `resend-mailer.ts`.
+3. **application/** - Use Case `sendContactRequest()` + Port im `container.ts` verdrahten.
+4. **app/** - Route `/kontakt` mit Server Action, die nur den Use Case aufruft.
+5. **ui/** - Formular-Komponente.
 
 ## Inhalte ändern
 
@@ -57,7 +57,7 @@ Ordner `src/app/[locale]/(content)/<key>/` mit `pageMetadata(locale, "<key>")` u
 
 ## Mehrsprachigkeit (DE/EN)
 
-- Eine Domain pro Sprache: **balodec.de** = Deutsch, **balodec.com** = Englisch – ein Vercel-Projekt.
+- Eine Domain pro Sprache: **balodec.de** = Deutsch, **balodec.com** = Englisch - ein Vercel-Projekt.
 - `src/proxy.ts` liest den Host und schreibt öffentliche Pfade auf interne Routen um:
   `balodec.com/imprint` → `app/[locale]/(content)/impressum` mit `locale = "en"`.
   Pfade der anderen Sprache werden umgeleitet (`balodec.com/impressum` → `/imprint`).

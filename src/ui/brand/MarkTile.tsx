@@ -1,6 +1,6 @@
 import { markDataUrl } from "./brand-svg";
 
-// Bildmarke auf blauer Kachel – für generierte PNG-Icons (ImageResponse).
+// Bildmarke auf blauer Kachel - für generierte PNG-Icons (ImageResponse).
 export function MarkTile({ size, rounded = true }: { size: number; rounded?: boolean }) {
   const markSize = Math.round(size * 0.72);
   return (

@@ -16,7 +16,7 @@ export type UiMessages = {
 export const UI_MESSAGES: Localized<UiMessages> = {
   de: {
     footerNavLabel: "Rechtliches und Informationen",
-    homeLinkLabel: "BALODEC – zur Startseite",
+    homeLinkLabel: "BALODEC - zur Startseite",
     wordmarkAlt: "BALODEC-Logo: Schriftzug, das O als Taube",
     languageNavLabel: "Sprache",
     languageNames: { de: "Deutsch", en: "English" },
@@ -26,7 +26,7 @@ export const UI_MESSAGES: Localized<UiMessages> = {
   },
   en: {
     footerNavLabel: "Legal and information",
-    homeLinkLabel: "BALODEC – home",
+    homeLinkLabel: "BALODEC - home",
     wordmarkAlt: "BALODEC logo: wordmark with a dove forming the O",
     languageNavLabel: "Language",
     languageNames: { de: "Deutsch", en: "English" },

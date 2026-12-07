@@ -15,7 +15,7 @@ export function pageMetadata(locale: Locale, key: PageKey): Metadata {
     url: new URL(`/og/${locale}`, siteUrl(locale)).toString(),
     width: 1200,
     height: 630,
-    alt: `${site.name} – ${site.slogan}`,
+    alt: `${site.name} - ${site.slogan}`,
   };
 
   const languages: Record<string, string> = {};

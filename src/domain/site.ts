@@ -42,11 +42,11 @@ export type Project = {
   category: string;
   url: string;
   linkLabel: string;
-  /** Profile in sozialen Netzwerken – erscheinen unter dem Hauptlink und als sameAs im JSON-LD. */
+  /** Profile in sozialen Netzwerken - erscheinen unter dem Hauptlink und als sameAs im JSON-LD. */
   socialLinks: ProjectLink[];
 };
 
-/** Interne Seitenschlüssel – zugleich die Ordnernamen unter src/app/[locale]. */
+/** Interne Seitenschlüssel - zugleich die Ordnernamen unter src/app/[locale]. */
 export type PageKey = "home" | "projekte" | "about" | "impressum" | "datenschutz";
 
 /** SEO- und Navigationsangaben einer Seite in einer Sprache. */
