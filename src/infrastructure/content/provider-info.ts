@@ -13,7 +13,7 @@ const PROVIDER_INFO: ProviderInfo = {
   countryName: { de: "Deutschland", en: "Germany" },
   email: "o.mordkovich@balodec.com",
   vatId: null,
-  businessId: null,
+  businessId: "DE434983435-00001",
 };
 
 export const staticProviderInfoSource: ProviderInfoSource = {
